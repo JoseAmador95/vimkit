@@ -24,7 +24,6 @@ var topWindow = (window.top === window),
 	linkHintCss = {},
 	extensionActive = true,
 	insertMode = false,
-	shiftKeyToggle = false,
 	hudDuration = 5000,
     extensionCommunicator = SafariExtensionCommunicator(messageHandler);
 
