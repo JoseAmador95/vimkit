@@ -119,6 +119,9 @@ function goToFirstInput() {
     }
 
     var inputRect = input.getClientRects()[0];
+    if (!inputRect) {
+      return;
+    }
     var isInView = (inputRect.top >= -inputRect.height) &&
                    (inputRect.top <= window.innerHeight) &&
                    (inputRect.left >= -inputRect.width) &&
@@ -412,3 +415,4 @@ if(!inIframe()){
 // Export to make it testable
 window.isExcludedUrl = isExcludedUrl;
 window.stripProtocolAndWww = stripProtocolAndWww;
+window.goToFirstInput = goToFirstInput;
