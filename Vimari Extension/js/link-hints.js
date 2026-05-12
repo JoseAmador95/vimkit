@@ -220,7 +220,6 @@ function isVisible(element, clientRect) {
 }
 
 function onKeyDownInLinkHintsMode(event) {
-  console.log("-- key down pressed --")
   if (event.keyCode === keyCodes.shiftKey && !openLinkModeToggle) {
     // Toggle whether to open link in a new or current tab.
     setOpenLinkMode(!shouldOpenLinkHintInNewTab, shouldOpenLinkHintWithQueue);
@@ -353,7 +352,6 @@ function numberToHintString(number, numHintDigits) {
 
 function simulateClick(link, openInNewTab) {
   if (openInNewTab) {
-    console.log("-- Open link in new tab --");
     safari.extension.dispatchMessage("openLinkInTab", { url: link.href });
   } else {
     link.click();
