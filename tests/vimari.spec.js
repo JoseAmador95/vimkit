@@ -118,3 +118,28 @@ describe('stripProtocolAndWww', () => {
         expect(stripProtocolAndWww(url)).to.equal('specific-domain.com');
     });
 });
+
+describe('goToFirstInput', () => {
+    const goToFirstInput = window.goToFirstInput;
+
+    afterEach(() => {
+        document.body.innerHTML = '';
+    });
+
+    it('does not throw when an input has no client rects', () => {
+        document.body.innerHTML = '<input type="text" id="no-rects">';
+        const input = document.getElementById('no-rects');
+        Object.defineProperty(input, 'offsetParent', { get: () => document.body });
+        input.getClientRects = () => [];
+        expect(() => goToFirstInput()).to.not.throwException();
+    });
+
+    it('focuses an input that has client rects', () => {
+        document.body.innerHTML = '<input type="text" id="has-rects">';
+        const input = document.getElementById('has-rects');
+        Object.defineProperty(input, 'offsetParent', { get: () => document.body });
+        input.getClientRects = () => [{ top: 10, left: 10, width: 100, height: 20 }];
+        goToFirstInput();
+        expect(document.activeElement).to.equal(input);
+    });
+});
