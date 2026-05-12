@@ -281,11 +281,11 @@ function isActiveElementEditable() {
 
 // Adds an optional modifier to the configured key code for the action
 function getKeyCode(actionName) {
-    if (settings === undefined) {
+    if (!settings.bindings) {
         return ''
     }
 
-	var keyCode = settings["bindings"][actionName];
+	var keyCode = settings.bindings[actionName];
     const addModifier = s => {
         if (settings.modifier && settings.modifier.length > 0) {
             return `${settings.modifier}+${s}`
