@@ -118,7 +118,9 @@ function goToFirstInput() {
       return;
     }
 
-    var inputRect = input.getClientRects()[0];
+    var rects = input.getClientRects();
+    if (!rects.length) return;
+    var inputRect = rects[0];
     var isInView = (inputRect.top >= -inputRect.height) &&
                    (inputRect.top <= window.innerHeight) &&
                    (inputRect.left >= -inputRect.width) &&
