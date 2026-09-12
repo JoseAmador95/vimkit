@@ -10,7 +10,6 @@
 HUD = {
   _tweenId: -1,
   _displayElement: null,
-  _upgradeNotificationElement: null,
 
   showForDuration: function(text, duration) {
     HUD.show(text);
@@ -25,23 +24,11 @@ HUD = {
     HUD.displayElement().style.display = "";
   },
 
-  onUpdateLinkClicked: function(event) {
-    HUD.hideUpgradeNotification();
-    chrome.extension.sendRequest({ handler: "upgradeNotificationClosed" });
-  },
-
-  hideUpgradeNotification: function(clickEvent) {
-    Tween.fade(HUD.upgradeNotificationElement(), 0, 150,
-      function() { HUD.upgradeNotificationElement().style.display = "none"; });
-  },
-
   updatePageZoomLevel: function(pageZoomLevel) {
     // Since the chrome HUD does not scale with the page's zoom level, neither will this HUD.
     var inverseZoomLevel = (100.0 / pageZoomLevel) * 100;
     if (HUD._displayElement)
       HUD.displayElement().style.zoom = inverseZoomLevel + "%";
-    if (HUD._upgradeNotificationElement)
-      HUD.upgradeNotificationElement().style.zoom = inverseZoomLevel + "%";
   },
 
   /*
